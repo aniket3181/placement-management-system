@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Management</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div><p class="eyebrow">Campus careers</p><h1>Placement Management</h1></div>
+    <button id="logout" class="ghost hidden">Log out</button>
+  </header>
+
+  <section id="auth" class="auth-grid">
+    <article class="hero">
+      <span class="badge">Spring Boot · MySQL · JWT</span>
+      <h2>One clear place for every placement milestone.</h2>
+      <p>Explore active opportunities, manage applications, and keep placement outcomes visible.</p>
+    </article>
+    <article class="panel">
+      <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Register</button></div>
+      <form id="loginForm">
+        <label>Username<input name="username" required autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Enter workspace</button>
+      </form>
+      <form id="registerForm" class="hidden">
+        <label>Username<input name="username" required></label>
+        <label>Password<input name="password" type="password" minlength="8" required></label>
+        <label>Account type<select name="role"><option>STUDENT</option><option>COMPANY</option></select></label>
+        <button type="submit">Create account</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </article>
+  </section>
+
+  <section id="workspace" class="hidden">
+    <div class="welcome"><div><p class="eyebrow">Your workspace</p><h2 id="welcomeText"></h2></div><span id="roleBadge" class="badge"></span></div>
+    <div id="stats" class="stats hidden"></div>
+    <div class="section-title"><div><p class="eyebrow">Open positions</p><h2>Current opportunities</h2></div><button id="refresh" class="ghost">Refresh</button></div>
+    <div id="jobs" class="jobs"><p class="muted">Loading opportunities…</p></div>
+    <p id="workspaceMessage" class="message"></p>
+  </section>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

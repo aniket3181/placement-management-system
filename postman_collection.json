@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "Placement Management System",
+    "description": "REST API collection for the Placement Management System backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aniket Sandhan\",\n  \"email\": \"aniket@example.com\",\n  \"phone\": \"9876543210\",\n  \"branch\": \"Computer Science\",\n  \"cgpa\": 8.6,\n  \"resumeSummary\": \"Data Science / ML enthusiast with backend project experience.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/students", "host": ["{{baseUrl}}"], "path": ["api", "students"] }
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/students?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "students"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Student By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/students/1", "host": ["{{baseUrl}}"], "path": ["api", "students", "1"] }
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aniket Sandhan\",\n  \"email\": \"aniket@example.com\",\n  \"phone\": \"9876543210\",\n  \"branch\": \"Computer Science\",\n  \"cgpa\": 8.8,\n  \"resumeSummary\": \"Updated summary.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/students/1", "host": ["{{baseUrl}}"], "path": ["api", "students", "1"] }
+          }
+        },
+        {
+          "name": "Deactivate Student",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/students/1/deactivate", "host": ["{{baseUrl}}"], "path": ["api", "students", "1", "deactivate"] }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/students/1", "host": ["{{baseUrl}}"], "path": ["api", "students", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechNova Solutions\",\n  \"description\": \"Enterprise software and cloud consulting.\",\n  \"contactPerson\": \"Priya Sharma\",\n  \"contactEmail\": \"hr@technova.com\",\n  \"contactPhone\": \"9822011223\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/companies", "host": ["{{baseUrl}}"], "path": ["api", "companies"] }
+          }
+        },
+        {
+          "name": "Get All Companies",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/companies?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "companies"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Company By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/companies/1", "host": ["{{baseUrl}}"], "path": ["api", "companies", "1"] }
+          }
+        },
+        {
+          "name": "Update Company",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechNova Solutions\",\n  \"description\": \"Updated description.\",\n  \"contactPerson\": \"Priya Sharma\",\n  \"contactEmail\": \"hr@technova.com\",\n  \"contactPhone\": \"9822011223\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/companies/1", "host": ["{{baseUrl}}"], "path": ["api", "companies", "1"] }
+          }
+        },
+        {
+          "name": "Deactivate Company",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/companies/1/deactivate", "host": ["{{baseUrl}}"], "path": ["api", "companies", "1", "deactivate"] }
+          }
+        },
+        {
+          "name": "Delete Company",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/companies/1", "host": ["{{baseUrl}}"], "path": ["api", "companies", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Associate Data Engineer\",\n  \"description\": \"Work on ETL pipelines and data platform tooling.\",\n  \"companyId\": 1,\n  \"eligibleBranches\": \"Computer Science, IT, Data Science\",\n  \"minCgpa\": 7.5,\n  \"packageOffered\": 8.5,\n  \"applicationDeadline\": \"2026-12-31\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/jobs", "host": ["{{baseUrl}}"], "path": ["api", "jobs"] }
+          }
+        },
+        {
+          "name": "Get All Jobs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/jobs?page=0&size=10&activeOnly=true", "host": ["{{baseUrl}}"], "path": ["api", "jobs"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }, { "key": "activeOnly", "value": "true" }] }
+          }
+        },
+        {
+          "name": "Get Job By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/jobs/1", "host": ["{{baseUrl}}"], "path": ["api", "jobs", "1"] }
+          }
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Associate Data Engineer\",\n  \"description\": \"Updated description.\",\n  \"companyId\": 1,\n  \"eligibleBranches\": \"Computer Science, IT, Data Science\",\n  \"minCgpa\": 7.0,\n  \"packageOffered\": 9.0,\n  \"applicationDeadline\": \"2026-12-31\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/jobs/1", "host": ["{{baseUrl}}"], "path": ["api", "jobs", "1"] }
+          }
+        },
+        {
+          "name": "Deactivate Job",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/jobs/1/deactivate", "host": ["{{baseUrl}}"], "path": ["api", "jobs", "1", "deactivate"] }
+          }
+        },
+        {
+          "name": "Activate Job",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/jobs/1/activate", "host": ["{{baseUrl}}"], "path": ["api", "jobs", "1", "activate"] }
+          }
+        },
+        {
+          "name": "Delete Job",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/jobs/1", "host": ["{{baseUrl}}"], "path": ["api", "jobs", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply For Job",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"jobId\": 1\n}" },
+            "url": { "raw": "{{baseUrl}}/api/applications", "host": ["{{baseUrl}}"], "path": ["api", "applications"] }
+          }
+        },
+        {
+          "name": "Get All Applications",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/applications?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "applications"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Application By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/applications/1", "host": ["{{baseUrl}}"], "path": ["api", "applications", "1"] }
+          }
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"SHORTLISTED\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/applications/1", "host": ["{{baseUrl}}"], "path": ["api", "applications", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interviews",
+      "item": [
+        {
+          "name": "Schedule Interview",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"applicationId\": 1,\n  \"roundNumber\": 1,\n  \"scheduledDate\": \"2026-09-01T10:00:00\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/interviews", "host": ["{{baseUrl}}"], "path": ["api", "interviews"] }
+          }
+        },
+        {
+          "name": "Get All Interviews",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/interviews?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "interviews"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Interview By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/interviews/1", "host": ["{{baseUrl}}"], "path": ["api", "interviews", "1"] }
+          }
+        },
+        {
+          "name": "Update Interview Result",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"result\": \"PASS\",\n  \"feedback\": \"Strong problem-solving skills.\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/interviews/1", "host": ["{{baseUrl}}"], "path": ["api", "interviews", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Placements",
+      "item": [
+        {
+          "name": "Create Placement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"applicationId\": 1,\n  \"joiningDate\": \"2027-07-01\",\n  \"packageOffered\": 8.5\n}" },
+            "url": { "raw": "{{baseUrl}}/api/placements", "host": ["{{baseUrl}}"], "path": ["api", "placements"] }
+          }
+        },
+        {
+          "name": "Get All Placements",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/placements?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api", "placements"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Placement By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/placements/1", "host": ["{{baseUrl}}"], "path": ["api", "placements", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "dashboard"] }
+          }
+        }
+      ]
+    }
+  ]
+}
